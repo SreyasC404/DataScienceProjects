@@ -1,0 +1,54 @@
+# Code Snippet 1
+# Installing Dython (for detailed statistical tests, correlations and significance)
+!pip install Dython
+
+# Code snippet 2
+# Setting the dataset URL
+url = 'https://raw.githubusercontent.com/nvamsimohan/DallasDSA/refs/heads/main/2023%20Texas%20High%20Schools%20Scores.csv'
+
+# Display the url
+url
+
+# Importing pandas package for data processing
+import pandas
+
+# Importing the data from the dataset URL using pandas
+data = pandas.read_csv(url)
+
+# Dropping 'Home Prices Ranking', 'Community Health Ranking' variables (because of missing more than 20% data)
+data80 = data.drop(['Home Prices Ranking', 'Community Health Ranking'], axis=1)
+
+# Changing Zip data type to a str
+data80['Zip'] = data80['Zip'].astype(str)
+
+# Dropping 'School', 'School URL', 'District URL',  'City URL', 'Phone' variables  (noise variables) - Qualitative Data Prep
+predictors = data80.drop(['School', 'School URL', 'District URL',  'City URL', 'Phone'], axis=1)
+
+# Display predictor columns
+predictors.columns
+
+# Code snippet 3
+# Importing relevant statistical tests/modules  from dython
+from dython.nominal import associations
+
+# Code snippet 4
+# Running the associations on the predictor variables
+assoc = associations(predictors)
+
+# Code snippet 5
+# Storing the association values in matrix
+assoc_matrix = assoc['corr']
+
+# Code snippet 6
+# Setting the target variable
+target = 'Standard Score'
+
+# Code snippet 7
+# Listing the associations with the target variable
+assoc_matrix[target].abs().sort_values(ascending=False)
+
+# Code snippet 8
+# Setting the target variable
+target = 'Percent Free/Disc Lunch'
+# Listing the associations with the target variable
+assoc_matrix[target].abs().sort_values(ascending=False)
